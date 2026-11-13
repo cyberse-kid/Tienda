@@ -1,0 +1,79 @@
+<section class="relative overflow-hidden border-b border-slate-800/80 bg-slate-950">
+  <!-- Glows decorativos -->
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl"></div>
+    <div class="absolute -bottom-32 right-10 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <!-- Copy -->
+      <div>
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-blue-300"
+        >
+          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-400"></span>
+          Temporada 2025 – 2026
+        </span>
+
+        <h1 class="mt-5 text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Las mejores cartas y sellados del momento,
+          <span class="bg-gradient-to-r from-blue-400 via-sky-400 to-amber-300 bg-clip-text text-transparent">
+            todo en un solo lugar
+          </span>
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base text-slate-400 sm:text-lg">
+          Booster boxes, ETBs, latas, mazos estructurados y singles verificados en
+          condición <span class="font-semibold text-slate-200">Near Mint</span>. Lanzamientos
+          recientes de <span class="font-semibold text-blue-300">Pokémon TCG</span> y
+          <span class="font-semibold text-amber-300">Yu-Gi-Oh!</span> con despacho a todo Chile.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#catalogo"
+            class="rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500"
+          >
+            Explorar catálogo
+          </a>
+          <button
+            type="button"
+            (click)="browse('sealed')"
+            class="rounded-xl border border-slate-700 bg-slate-900 px-6 py-3 text-sm font-bold text-slate-200 transition hover:border-slate-500 hover:text-white"
+          >
+            Ver productos sellados
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjetas de lanzamientos destacados -->
+      <div class="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+        <article class="flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 backdrop-blur">
+          <div class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue-500/30 to-blue-800/30 text-2xl">⚡</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-300">Pokémon TCG</p>
+            <p class="font-bold text-white">Mega Evolution</p>
+            <p class="text-xs text-slate-500">Set principal · Septiembre 2025</p>
+          </div>
+        </article>
+        <article class="flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 backdrop-blur">
+          <div class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-amber-500/30 to-orange-800/30 text-2xl">🔥</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-amber-300">Pokémon TCG</p>
+            <p class="font-bold text-white">Phantasmal Flames</p>
+            <p class="text-xs text-slate-500">Expansión especial · Noviembre 2025</p>
+          </div>
+        </article>
+        <article class="flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 backdrop-blur">
+          <div class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500/30 to-purple-800/30 text-2xl">✨</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-violet-300">Yu-Gi-Oh!</p>
+            <p class="font-bold text-white">Quarter Century Bonanza</p>
+            <p class="text-xs text-slate-500">Rarity Collection · 25° aniversario</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

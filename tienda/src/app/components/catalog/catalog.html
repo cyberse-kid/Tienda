@@ -1,0 +1,86 @@
+<section id="catalogo" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+  <!-- Encabezado + pestañas de tipo -->
+  <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h2 class="text-2xl font-black tracking-tight text-white sm:text-3xl">Catálogo</h2>
+      <p class="mt-1 text-sm text-slate-500">
+        {{ catalog.filteredProducts().length }} producto(s) encontrado(s)
+      </p>
+    </div>
+
+    <!-- Pestañas: Todos / Sellados / Singles -->
+    <div
+      class="flex w-fit rounded-xl border border-slate-800 bg-slate-900 p-1"
+      role="tablist"
+      aria-label="Filtrar por tipo de producto"
+    >
+      @for (filter of typeFilters; track filter.value) {
+        <button
+          type="button"
+          role="tab"
+          (click)="setTypeFilter(filter.value)"
+          [attr.aria-selected]="catalog.typeFilter() === filter.value"
+          class="rounded-lg px-4 py-2 text-sm font-bold transition"
+          [ngClass]="
+            catalog.typeFilter() === filter.value
+              ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+              : 'text-slate-400 hover:text-white'
+          "
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Filtros por franquicia -->
+  <div class="mt-6 flex flex-wrap items-center gap-2">
+    @for (filter of gameFilters; track filter.value) {
+      <button
+        type="button"
+        (click)="setGameFilter(filter.value)"
+        class="rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition"
+        [ngClass]="
+          catalog.gameFilter() === filter.value
+            ? 'bg-blue-500/15 text-blue-300 ring-blue-500/40'
+            : 'bg-slate-900 text-slate-400 ring-slate-800 hover:text-slate-200'
+        "
+        [attr.aria-pressed]="catalog.gameFilter() === filter.value"
+      >
+        {{ filter.label }}
+      </button>
+    }
+
+    @if (catalog.hasActiveFilters()) {
+      <button
+        type="button"
+        (click)="catalog.clearFilters()"
+        class="rounded-full border border-slate-800 px-4 py-1.5 text-sm font-semibold text-slate-500 transition hover:border-red-500/40 hover:text-red-300"
+      >
+        ✕ Limpiar filtros
+      </button>
+    }
+  </div>
+
+  <!-- Grid de productos -->
+  @if (catalog.noResults()) {
+    <div class="mt-12 rounded-2xl border border-dashed border-slate-800 bg-slate-900/50 py-16 text-center">
+      <p class="text-4xl">🃏</p>
+      <p class="mt-3 font-bold text-white">Sin resultados</p>
+      <p class="mt-1 text-sm text-slate-500">Ningún producto coincide con tu búsqueda. Prueba con otros términos.</p>
+      <button
+        type="button"
+        (click)="catalog.clearFilters()"
+        class="mt-5 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500"
+      >
+        Ver todo el catálogo
+      </button>
+    </div>
+  } @else {
+    <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      @for (product of catalog.filteredProducts(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  }
+</section>
